@@ -40,6 +40,24 @@ hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 .security{margin-top:18px;padding:14px;border:1px solid #275c53;background:#10241f;border-radius:12px;color:#a9e8d8;font-size:12px}
 footer{border-top:1px solid #ffffff12;padding:22px;text-align:center;color:#718198;font-size:12px}
 @media(max-width:720px){.layout{grid-template-columns:1fr}.header-right{display:none}.card{padding:21px}main{margin-top:48px}}
+
+.remote-container {
+  width: 100%;
+  background: #05080e;
+  border: 1px solid #263449;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.remote-container iframe {
+  width: 100%;
+  height: 650px;
+  min-height: 450px;
+  border: none;
+  display: block;
+  background: #05080e;
+}
 </style>
 </head>
 <body>
@@ -52,22 +70,48 @@ footer{border-top:1px solid #ffffff12;padding:22px;text-align:center;color:#7181
   <h1>Your PC,<br>wherever you are.</h1>
   <p class="lead">A simple browser-based gateway to your home computer. Connect from a supported browser without installing a client app.</p>
   <div class="layout">
+
     <section class="card">
       <div class="pc-top">
         <div class="pc-title">
           <div class="pc-icon">▣</div>
-          <div><h2>Home Gaming PC</h2><div class="sub">MoonlightWeb host</div></div>
+          <div>
+            <h2>Home Gaming PC</h2>
+            <div class="sub">MoonlightWeb Remote Stream</div>
+          </div>
         </div>
-        <span class="status"><span class="dot"></span> PORTAL READY</span>
+        <span class="status">
+          <span class="dot"></span> REMOTE PORTAL
+        </span>
       </div>
+    
       <hr>
-      <div class="info"><span>Connection</span><strong>Browser streaming</strong></div>
-      <div class="info"><span>Remote client</span><strong>No installation required</strong></div>
-      <div class="info"><span>Security</span><strong>MoonlightWeb access PIN</strong></div>
+
+      <div class="info">
+        <span>Connection</span>
+        <strong>Browser streaming</strong>
+      </div>
+
+      <div class="info">
+        <span>Remote client</span>
+        <strong>Embedded player</strong>
+      </div>
+
       <hr>
-      <a class="btn" id="connect" href="#" aria-disabled="true">Connect to my PC <span aria-hidden="true">↗</span></a>
-      <div class="note" id="setup-note">Connection address has not been configured yet. Follow the setup instructions below.</div>
+
+      <div class="remote-container">
+        <iframe
+          src="https://stream.moonlightweb.top/5ba6wcyknte1jq3vt27157tf65"
+          allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write; pointer-lock"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="note">
+        Your MoonlightWeb connection is displayed inside this website.
+      </div>
     </section>
+
     <aside class="card side">
       <h2>Connection guide</h2>
       <div class="step"><span class="num">1</span><span>Open this portal from your remote device.</span></div>
@@ -78,32 +122,5 @@ footer{border-top:1px solid #ffffff12;padding:22px;text-align:center;color:#7181
   </div>
 </main>
 <footer>PERSONAL REMOTE ACCESS · Keep your access link and PIN private.</footer>
-<script>
-/*
-  SETUP:
-  Replace the value below with the full entry URL shown by MoonlightWeb
-  on your home PC, for example: https://stream.moonlightweb.top/YOUR-ID
-  Do not put a password or PIN in this file.
-*/
-const MOONLIGHT_ENTRY_URL = "https://stream.moonlightweb.top/5ba6wcyknte1jq3vt27157tf65";
-
-const link = document.getElementById("connect");
-const note = document.getElementById("setup-note");
-try {
-  const target = new URL(MOONLIGHT_ENTRY_URL);
-  if (target.protocol === "https:" && target.hostname === "stream.moonlightweb.top") {
-    link.href = target.href;
-    link.removeAttribute("aria-disabled");
-    note.textContent = "Your MoonlightWeb entry link is configured. MoonlightWeb will request its access PIN when needed.";
-  } else {
-    note.textContent = "Add your official HTTPS MoonlightWeb entry link in the configuration section at the bottom of index.html.";
-  }
-} catch (_) {
-  note.textContent = "Add your official HTTPS MoonlightWeb entry link in the configuration section at the bottom of index.html.";
-}
-link.addEventListener("click", event => {
-  if (link.getAttribute("aria-disabled") === "true") event.preventDefault();
-});
-</script>
 </body>
 </html>
